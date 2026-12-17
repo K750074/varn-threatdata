@@ -43,9 +43,17 @@ export const COUNTRIES = {
       "telia", "elisa", "dna", "verkkokauppa", "tokmanni", "prisma", "kesko", "kruoka",
       "lahitapiola", "pohjola", "fennia", "mandatum", "osuuspankki",
     ],
+    // Vain brändi + teemasana (helen-palautus.com), ei kirjainmuunnelmia: nimet ovat lyhyitä tai
+    // tavallisia sanoja/etunimiä (hellen, reimaa, suomalainen), jolloin muunnelmat osuisivat
+    // oikeisiin sivuihin. Tietomurtojen kohteet IS 17.12.2026.
+    themeBrands: [
+      "helen", "omahelen", "lumene", "ruohonjuuri", "suomalainen", "suomalainenkirjakauppa",
+      "novita", "reima", "nanso", "veke",
+    ],
     themes: [
       "fi", "-fi", "suomi", "-suomi", "-turvallisuus", "-tunnistautuminen", "-tunnistus",
       "-vahvistus", "-vahvista", "-maksu", "-maksupalautus", "-palautus", "-paivitys",
+      "-hyvitys", "-korvaus",
       "-tili", "-verkkopankki", "-pankki", "-asiointi", "-kirjautuminen", "-login", "-secure",
     ],
     tlds: ["fi", ...GENERIC_TLDS],
@@ -214,7 +222,17 @@ export function generateTyposquat(brands, themes, tlds, knownGood = KNOWN_GOOD) 
 export function generateCountryTyposquat(code) {
   const c = COUNTRIES[code];
   if (!c) return new Set();
-  return generateTyposquat(c.brands, c.themes, c.tlds);
+  const out = generateTyposquat(c.brands, c.themes, c.tlds);
+  for (const brand of c.themeBrands || []) {
+    for (const theme of c.themes) {
+      if (!theme.startsWith("-")) continue; // vain "-maksu"-tyyppiset; "fi"/"suomi" ilman viivaa osuisi oikeisiin nimiin
+      for (const tld of c.tlds) {
+        const domain = `${brand}${theme}.${tld}`;
+        if (DOMAIN_RE.test(domain) && !KNOWN_GOOD.has(domain)) out.add(domain);
+      }
+    }
+  }
+  return out;
 }
 
 /** Säilytetään vanhan nimen vuoksi (= Suomi). */
