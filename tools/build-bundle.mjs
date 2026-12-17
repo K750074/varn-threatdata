@@ -22,6 +22,7 @@ import {loadExodusTrackers} from './exodus.mjs';
 import {buildBlocklist, HOME_COUNTRY} from './blocklist.mjs';
 import {loadSpywareDomains} from './spyware.mjs';
 import {loadSenderIds} from './senderids.mjs';
+import {loadSmsRules} from './sms-rules.mjs';
 
 const OUT = 'out';
 const SCHEMA = 1;
@@ -171,6 +172,9 @@ async function main() {
   if (invalid.length) throw new Error(`rule-overrides: virheelliset paketinnimet: ${invalid.join(', ')}`);
   const overrides = {allowlistPackages};
   const sources = JSON.parse(await readFile('data/sources.json', 'utf8'));
+  // Viestintarkistuksen lisäsäännöt. Virhe pysäyttää julkaisun (ks. tools/sms-rules.mjs).
+  const sms = await loadSmsRules();
+  log(`Viestisäännöt: ${sms.total}`);
 
   const [echap, mb, exodus, blocklist, spyware, senders, prev] = await Promise.all([
     loadEchap(),
@@ -243,6 +247,8 @@ async function main() {
     // Traficomin suojatut SMS-lähettäjätunnukset (Suomi): [[tunnus, organisaatio]].
     senderIds: senderData || [],
     ruleOverrides: overrides,
+    // Viestintarkistuksen lisäsäännöt (data/sms-rules.json). Sovellus vain lisää nämä omiinsa.
+    smsRules: sms.rules,
     sources: sources
       .filter((s) => !(s.optional && s.id === 'malwarebazaar-apk' && mb.skipped))
       .filter((s) => !(s.id.startsWith('spyware-') && !spywareData))
@@ -295,6 +301,7 @@ async function main() {
       `Värn-uhkatiedot, versio ${version}`,
       '',
       ...Object.entries(counts).map(([k, v]) => `- ${k}: ${v}${prev?.counts?.[k] != null ? ` (edellinen ${prev.counts[k]})` : ''}`),
+      `- smsRules: ${sms.total}`,
       '',
       'Lähteet:',
       ...bundle.sources.map((s) => `- ${s.attribution} – ${s.url}`),
