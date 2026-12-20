@@ -15,6 +15,8 @@
 import {createHash, createPrivateKey, createPublicKey, sign, verify} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {readFile, writeFile} from 'node:fs/promises';
+// Repon oma moduuli, joka käyttää vain Noden sisäänrakennettuja moduuleja (ei npm-riippuvuuksia).
+import {validateSmsRules} from './sms-rules.mjs';
 
 const OUT = 'out';
 const PACKAGE_RE = /^[A-Za-z][\w]*(\.[\w]+)+$/;
@@ -22,6 +24,7 @@ const CERT_RE = /^([0-9a-f]{40}|[0-9a-f]{64})$/;
 const SHA256_RE = /^[0-9a-f]{64}$/;
 const ALLOWED_KEYS = new Set([
   'schema', 'version', 'createdAt', 'stalkerware', 'malwareApkSha256', 'trackers', 'blocklist', 'typosquat', 'spyware', 'senderIds', 'ruleOverrides', 'sources',
+  'smsRules',
 ]);
 const COUNTRY_RE = /^[a-z]{2}$/;
 const DOMAIN_RE = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/;
@@ -138,6 +141,15 @@ async function main() {
   // Etäsäätö ei saa koskaan sallia tunnettua stalkerwarea
   const clash = allow.filter((p) => pkgs.includes(p));
   if (clash.length) fail(`etäsäätö sallisi tunnetun stalkerwaren: ${clash.join(', ')}`);
+
+  // Viestintarkistuksen etäsäännöt: samat rajat kuin koonnissa ja sovelluksessa (vain lisäyksiä, ei regexejä)
+  if (bundle.smsRules != null) {
+    try {
+      validateSmsRules(bundle.smsRules);
+    } catch (e) {
+      fail(`smsRules: ${e.message}`);
+    }
+  }
 
   // --- Allekirjoitus ---
   const signature = sign('sha256', manifestBytes, privateKey); // DER → Javan SHA256withECDSA
