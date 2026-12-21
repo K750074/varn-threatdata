@@ -49,11 +49,12 @@ export const COUNTRIES = {
     themeBrands: [
       "helen", "omahelen", "lumene", "ruohonjuuri", "suomalainen", "suomalainenkirjakauppa",
       "novita", "reima", "nanso", "veke",
+      "ikea", // IKEA (IS 20.12.2026, Yotpo-tietomurto)
     ],
     themes: [
       "fi", "-fi", "suomi", "-suomi", "-turvallisuus", "-tunnistautuminen", "-tunnistus",
       "-vahvistus", "-vahvista", "-maksu", "-maksupalautus", "-palautus", "-paivitys",
-      "-hyvitys", "-korvaus",
+      "-hyvitys", "-korvaus", "-takuu", "-toimitus", "-tilaus",
       "-tili", "-verkkopankki", "-pankki", "-asiointi", "-kirjautuminen", "-login", "-secure",
     ],
     tlds: ["fi", ...GENERIC_TLDS],

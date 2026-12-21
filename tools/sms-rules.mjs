@@ -18,7 +18,7 @@ const SHARED_HOSTS = [
 const DOMAIN_OK = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
 const LIMIT = {domains: 300, tokens: 200, brands: 100, phrases: 10, words: 300, tlds: 100, numbers: 100};
 const WORD_KEYS = ['paymentWords', 'threatWords', 'pressureWords', 'credentialWords', 'baitWords',
-  'breachWords', 'compensationWords'];
+  'breachWords', 'compensationWords', 'provideVerbs', 'callbackEvents'];
 const KNOWN_KEYS = new Set(['_ohje', 'officialDomains', 'brandTokens', 'exactOnlyTokens', 'textBrands',
   ...WORD_KEYS, 'suspiciousTlds', 'shorteners', 'officialNumbers']);
 
