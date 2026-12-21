@@ -1,5 +1,5 @@
 {
-  "_ohje": "Viestintarkistuksen lisäsäännöt. Sovellus LISÄÄ nämä omiin listoihinsa, ei koskaan poista mitään. Kirjoita pienillä kirjaimilla. Kaikki on pelkkää tekstiä (ei säännöllisiä lausekkeita). Virheellinen rivi pysäyttää julkaisun. Kentät: officialDomains = yrityksen oikeat osoitteet (esim. fazer.fi), ei github.io-tyyppisiä alustoja | brandTokens = osoitteessa esiintyvä brändinimi, kirjainvirheet tunnistetaan (vähintään 5 merkkiä) | exactOnlyTokens = sama, mutta vain tarkka osuma (lyhyet nimet ja etunimet) | textBrands = [{name, phrases}] viestin tekstissä mainittu brändi; phrases loppuu taivutukseen (\"fazer oy\", \"fazer:\") | paymentWords, threatWords, pressureWords, credentialWords, baitWords = huijaussanat | breachWords + compensationWords = tietomurtohyvitys | suspiciousTlds = epäilyttävät päätteet ilman pistettä | shorteners = lyhytlinkkipalvelut | officialNumbers = virallisten puhelinnumeroiden numerot. Testaa uudet säännöt: node tools/sms-rules.mjs",
+  "_ohje": "Viestintarkistuksen lisäsäännöt. Sovellus LISÄÄ nämä omiin listoihinsa, ei koskaan poista mitään. Kirjoita pienillä kirjaimilla. Kaikki on pelkkää tekstiä (ei säännöllisiä lausekkeita). Virheellinen rivi pysäyttää julkaisun. Kentät: officialDomains = yrityksen oikeat osoitteet (esim. fazer.fi), ei github.io-tyyppisiä alustoja | brandTokens = osoitteessa esiintyvä brändinimi, kirjainvirheet tunnistetaan (vähintään 5 merkkiä) | exactOnlyTokens = sama, mutta vain tarkka osuma (lyhyet nimet ja etunimet) | textBrands = [{name, phrases}] viestin tekstissä mainittu brändi; phrases loppuu taivutukseen (\"fazer oy\", \"fazer:\") | paymentWords, threatWords, pressureWords, credentialWords, baitWords = huijaussanat | breachWords + compensationWords = tietomurtohyvitys | provideVerbs = kehotusverbit (\"hyväksy\", \"syötä\"), jotka tunnussanan (koodi, tunnukset) kanssa = vaarallinen; varo yleisiä sanoja | callbackEvents = takaisinsoittohuijauksen tapahtuma (\"tutkinta\"), vaatii myös soittokehotuksen, pankin/viranomaisen ja numeron | suspiciousTlds = epäilyttävät päätteet ilman pistettä | shorteners = lyhytlinkkipalvelut | officialNumbers = virallisten puhelinnumeroiden numerot. Testaa uudet säännöt: node tools/sms-rules.mjs",
   "officialDomains": [],
   "brandTokens": [],
   "exactOnlyTokens": [],
@@ -11,6 +11,8 @@
   "baitWords": [],
   "breachWords": [],
   "compensationWords": [],
+  "provideVerbs": [],
+  "callbackEvents": [],
   "suspiciousTlds": [],
   "shorteners": [],
   "officialNumbers": []
