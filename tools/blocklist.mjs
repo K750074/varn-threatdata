@@ -265,6 +265,14 @@ export function dohBypassDomains() {
 }
 
 /**
+ * Viranomaisen julkisesti nimeämät huijausosoitteet. Lisää vain osoite, jonka viranomainen tai yritys
+ * itse on nimennyt huijaukseksi, ja lähde perään. Ei uutisen kommentteja tai omia arvauksia.
+ */
+export const REPORTED = [
+  "kanta.fit", // OmaKannan väärennetty kirjautumissivu: Kyberturvallisuuskeskus, viikkokatsaus 50/2026
+];
+
+/**
  * Kokoaa estolistan. Universaali osa (kalastelusivut, DoH-kierto) on sama
  * kaikkialla; typosquat on maakohtainen. Palauttaa universaalin listan ja maakohtaiset listat
  * erikseen, jotta sovellus voi ladata käyttäjän alueen mukaan.
@@ -292,6 +300,10 @@ export async function buildBlocklist(options = {}) {
   const doh = dohBypassDomains();
   doh.forEach((d) => universal.add(d));
   stats.dohBypass = doh.length;
+
+  // Viranomaisen nimeämät huijausosoitteet – universaali
+  REPORTED.forEach((d) => universal.add(d));
+  stats.reported = REPORTED.length;
 
   // Maakohtainen typosquat
   const typosquat = {};
