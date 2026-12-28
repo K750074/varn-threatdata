@@ -7,7 +7,8 @@
     "uc.se",
     "kyberturvallisuuskeskus.fi",
     "apple.com",
-    "icloud.com"
+    "icloud.com",
+    "signal.org"
   ],
   "brandTokens": [],
   "exactOnlyTokens": [
@@ -59,6 +60,20 @@
         "apple-tuki",
         "applen tuki"
       ]
+    },
+    {
+      "name": "Signal",
+      "phrases": [
+        "signal support",
+        "signal-tuki",
+        "signalin tuki"
+      ]
+    },
+    {
+      "name": "Trafikmyndigheten",
+      "phrases": [
+        "trafikmyndigheten"
+      ]
     }
   ],
   "paymentWords": [
@@ -67,24 +82,34 @@
     "böter måste betalas",
     "obetalda böter",
     "fastnat i tullen",
-    "betala avgiften"
+    "betala avgiften",
+    "puuttuvien toimituskulujen",
+    "betala trafikböter",
+    "obetalda trafikböter"
   ],
-  "threatWords": [],
+  "threatWords": [
+    "emme voi toimittaa pakettiasi"
+  ],
   "pressureWords": [
     "lastensuojeluilmoitu",
-    "unlocked with passcode"
+    "unlocked with passcode",
+    "osoitetietojen ajantasaistaminen",
+    "vägteknisk utrustning"
   ],
   "credentialWords": [
     "syötä palautusavain",
     "lähetä palautusavain",
     "enter your recovery key",
     "send your recovery key",
-    "ange din återställningsnyckel"
+    "ange din återställningsnyckel",
+    "paste the key into this chat"
   ],
   "baitWords": [],
   "breachWords": [],
   "compensationWords": [],
-  "provideVerbs": [],
+  "provideVerbs": [
+    "paste the key"
+  ],
   "callbackEvents": [
     "kontokredit",
     "kreditupplysning"
